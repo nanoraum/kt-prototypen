@@ -101,7 +101,7 @@ img{display:block;max-width:100%}
 .hcap b{font-weight:400;color:var(--blue)}
 
 /* 1 Exploded */
-.ex-wrap{position:absolute;right:max(var(--pad),4vw);top:50%;width:min(46vw,640px);aspect-ratio:1;transform:translateY(-50%);perspective:1400px}
+.ex-wrap{position:absolute;right:max(var(--pad),4vw);top:calc(50% + 20px);width:min(42vw,560px,calc(100vh - 260px));aspect-ratio:1;transform:translateY(-50%);perspective:1400px}
 .ex-grid{position:absolute;inset:0;transform-style:preserve-3d}
 .ex-t{position:absolute;background-repeat:no-repeat;will-change:transform;backface-visibility:hidden;box-shadow:0 0 0 .5px rgba(255,255,255,.4)}
 .ex-lbl{position:absolute;left:0;bottom:-34px;display:flex;gap:14px}
@@ -677,7 +677,7 @@ const HEROES = [
       if (cyc >= 5.4 && phase === 0) { phase = 1; k++; setImg(); } if (cyc < 1) phase = 0;
       cur += (target - cur) * .07;
       tiles.forEach(o => { const e = cur; const pull = Math.max(0, 1 - Math.hypot(o.dx / (N / 2) - px * 2, o.dy / (N / 2) - py * 2)) * .35; const f = e + pull * (1 - e);
-        o.t.style.transform = `translate3d(${o.dx * f * 46 + Math.sin(t + o.a) * 3 * f}px,${o.dy * f * 46 + Math.cos(t + o.a) * 3 * f}px,${o.z * f}px) rotateX(${o.rx * f}deg) rotateY(${o.ry * f}deg)`; });
+        o.t.style.transform = `translate3d(${o.dx * f * 30 + Math.sin(t + o.a) * 3 * f}px,${o.dy * f * 46 + Math.cos(t + o.a) * 3 * f}px,${o.z * f}px) rotateX(${o.rx * f}deg) rotateY(${o.ry * f}deg)`; });
       g.style.transform = `rotateY(${px * 18}deg) rotateX(${-py * 14}deg)`;
       raf = requestAnimationFrame(loop);
     };
