@@ -22,11 +22,12 @@ iframe{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}
   <button data-v="1" aria-label="Prototyp 1">1</button>
   <button data-v="2" aria-label="Prototyp 2">2</button>
   <button data-v="3" aria-label="Prototyp 3">3</button>
+  <button data-v="4" aria-label="Prototyp 4">4</button>
   <a id="solo" href="#" target="_blank" rel="noopener" aria-label="Allein öffnen">↗</a>
 </div>
 <div class="tip" id="tip"></div>
 <script>
-const V = { 1: ['Kentaurus_Prototyp.html', '1 · Nah am heutigen Auftritt'], 2: ['Kentaurus_Prototyp_2.html', '2 · Weiß, editorial, 9 Heros'], 3: ['Kentaurus_Prototyp_3.html', '3 · Bildgeführt, ruhiger Shop-Aufbau'] };
+const V = { 1: ['Kentaurus_Prototyp.html', '1 · Nah am heutigen Auftritt'], 2: ['Kentaurus_Prototyp_2.html', '2 · Weiß, editorial, 9 Heros'], 3: ['Kentaurus_Prototyp_3.html', '3 · Bildgeführt, ruhiger Shop-Aufbau'], 4: ['Kentaurus_Prototyp_4.html', '4 · Der Pinsel malt mit, Startseite'] };
 let cur = (location.hash.match(/v=(\d)/) || [])[1] || (function () { try { return localStorage.getItem('kt_v') } catch (e) { return null } })() || '2';
 let tt;
 function go(v, tip) {
