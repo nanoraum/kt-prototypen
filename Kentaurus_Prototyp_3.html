@@ -678,7 +678,7 @@ const mqM = matchMedia('(max-width:760px)'), mqR = matchMedia('(prefers-reduced-
 function snapUnits() { const st = $('#stk'); if (!st) return []; return mqM.matches ? $$(':scope > .hero, :scope > .split > .hero', st) : $$(':scope > *', st); }
 function snapTops() { const st = $('#stk'); const u = snapUnits(); const top0 = st.getBoundingClientRect().top + scrollY; let acc = top0; return u.map(e => { const t = acc; acc += innerHeight; return Math.round(t); }); }
 const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-function glide(to, ms = 950) {
+function glide(to, ms = 820) {
   SNAP.busy = true; const from = scrollY, d = to - from, t0 = performance.now();
   (function step(now) { const k = Math.min(1, (now - t0) / ms); window.scrollTo(0, from + d * ease(k)); if (k < 1) requestAnimationFrame(step); else { SNAP.busy = false; SNAP.quiet = performance.now(); markHeroes(); } })(t0);
 }
@@ -698,14 +698,17 @@ function snapGo(dir, e) {
 }
 addEventListener('wheel', e => {
   if (document.documentElement.dataset.r !== 'home' || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
-  const now = performance.now(); const inert = now - SNAP.quiet < 650 && SNAP.last && now - SNAP.last < 90; SNAP.last = now;
-  if (SNAP.busy || inert) { if (snapTarget(Math.sign(e.deltaY)) != null || SNAP.busy) { e.preventDefault(); SNAP.quiet = now; } return; }
-  if (Math.abs(e.deltaY) < 4) return; snapGo(Math.sign(e.deltaY), e);
+  const now = performance.now(); const gap = now - (SNAP.last || 0); SNAP.last = now; const dir = Math.sign(e.deltaY);
+  // während der Animation und im Nachlauf einer Trackpad-Geste (fest begrenzt auf 700 ms) nicht erneut springen
+  if (SNAP.busy) { e.preventDefault(); return; }
+  if (now - SNAP.quiet < 700 && gap < 120) { if (snapTarget(dir) != null) e.preventDefault(); return; }
+  if (Math.abs(e.deltaY) < 2) { if (snapTarget(dir) != null) e.preventDefault(); return; }
+  snapGo(dir, e);
 }, { passive: false });
 addEventListener('keydown', e => { const k = { ArrowDown: 1, PageDown: 1, ' ': 1, ArrowUp: -1, PageUp: -1 }[e.key]; if (k && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) snapGo(k, e); });
 let ty0 = null, tyy = 0;
 addEventListener('touchstart', e => { ty0 = e.touches[0].clientY; tyy = scrollY; }, { passive: true });
-addEventListener('touchmove', e => { if (ty0 == null || document.documentElement.dataset.r !== 'home' || mqR.matches || $('.dr.on,#srch.on')) return; const dy = ty0 - e.touches[0].clientY; if (SNAP.busy || snapTarget(Math.sign(dy) || 1) != null && Math.abs(dy) > 4) e.preventDefault(); }, { passive: false });
+addEventListener('touchmove', e => { if (ty0 == null || document.documentElement.dataset.r !== 'home' || mqR.matches || $('.dr.on,#srch.on')) return; const dy = ty0 - e.touches[0].clientY; if (SNAP.busy || snapTarget(Math.sign(dy) || 1) != null) e.preventDefault(); }, { passive: false });
 addEventListener('touchend', e => { if (ty0 == null) return; const dy = ty0 - e.changedTouches[0].clientY; ty0 = null; if (Math.abs(dy) > 40) snapGo(Math.sign(dy)); });
 function markHeroes() { $$('.stk .hero').forEach(h => { const r = h.getBoundingClientRect(); if (r.top < innerHeight * .6 && r.bottom > innerHeight * .4) h.classList.remove('wait'); }); }
 
