@@ -1,44 +1,156 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="data:,"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#1B2540">
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="data:,"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#1C2A4A">
 <title>Hungry Like a Wolf, Boro</title><link rel="stylesheet" href="shop.css">
 <style>
-:root{--u:calc(100vw/6)}body{background:#1B2540}#bar{color:#fff;transition:background .4s}#bar.s{background:#1B2540fb}
-#q{position:relative;display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:var(--u);grid-auto-flow:dense;overflow:hidden}
-.c{position:relative;overflow:hidden;display:block;width:100%;height:100%;color:#fff;isolation:isolate;--w:0;background:#243152}
-.c .i{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);object-fit:cover;transition:transform 1.6s cubic-bezier(.2,.7,.1,1),filter .8s;filter:saturate(calc(1 - .62*var(--w))) brightness(calc(1 + .10*var(--w))) contrast(calc(1 - .20*var(--w)))}
-.c:after{content:"";position:absolute;inset:0;background:#EDE9E2;-webkit-mask:url(img/wear.webp) var(--ox,0) var(--oy,0)/520px;mask:url(img/wear.webp) var(--ox,0) var(--oy,0)/520px;opacity:calc(var(--w)*var(--mx,.80));transition:opacity .8s;pointer-events:none;mix-blend-mode:screen}
-.c:before{content:"";position:absolute;inset:0;z-index:2;box-shadow:inset 0 14px 22px -16px #000a,inset 10px 0 18px -14px #0008;pointer-events:none}
-@media(hover:hover){button.c:hover .i{transform:scale(1.05)}}button.c:focus-visible{outline-offset:-5px;outline-color:#fff}
-.g{background:var(--bg,#D9DBDC);color:var(--ink)}.g .i{object-fit:contain;inset:7% 6% 15%;width:88%;height:78%}.g{--mx:.35}.g span{position:absolute;left:14px;right:14px;bottom:11px;z-index:3;font-size:14px;line-height:1.3;display:flex;justify-content:space-between;gap:10px}.g b{font-weight:600}
-.t{display:flex;flex-direction:column;justify-content:flex-end;padding:18px 18px 20px;--mx:.42}.t>*{position:relative;z-index:3}.t h2,.t h1{font:400 clamp(30px,8.6vw,84px)/.98 Mincho,serif;letter-spacing:-.04em;margin:0}.t p{margin:12px 0 0;font-size:15px;line-height:1.45;max-width:30em}.t .k{font:400 clamp(26px,7vw,64px)/1.05 Kanji,serif;writing-mode:vertical-rl;position:absolute;right:16px;top:18px;opacity:.9}
-.i1{background:#1F2C4F}.i2{background:#2C3E66}.i3{background:#7C2B22}.i4{background:#0F1626}.i5{background:#B7B19F;color:var(--ink)}
-.t .cl{position:absolute;inset:0;z-index:1;background:url(img/indigo.webp) 50%/cover;mix-blend-mode:luminosity;opacity:.30}
-#hero{height:100svh;position:relative;overflow:hidden}#hero .c{position:absolute;inset:0}#hero h1{position:absolute;z-index:4;left:20px;bottom:calc(168px + env(safe-area-inset-bottom));margin:0;color:#fff;font:400 clamp(60px,17.500vw,210px)/.88 Mincho,serif;letter-spacing:-.055em}#hero .sh{position:absolute;inset:0;z-index:3;background:linear-gradient(#0B122659,#0B122600 30%,#0B122600 45%,#0b1226c4)}
-#age{position:fixed;z-index:15;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));background:#ffffffeb;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-radius:30px;padding:13px 22px 11px;box-shadow:0 10px 40px #0004;color:var(--ink)}#age div{display:flex;justify-content:space-between;gap:14px;font-size:15px}#age b{font-weight:600}#age output{font-feature-settings:"tnum";color:var(--quiet)}
-#age input{-webkit-appearance:none;appearance:none;width:100%;height:34px;margin:0;background:none;display:block;cursor:ew-resize}#age input::-webkit-slider-runnable-track{height:1px;background:var(--ink)}#age input::-moz-range-track{height:1px;background:var(--ink)}#age input::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--ink);margin-top:-10.5px}#age input::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:var(--ink)}
-.e{padding:20vw 20px 210px;color:#fff;background:#1B2540}.e p{font:400 clamp(25px,6.6vw,52px)/1.24 Mincho,serif;letter-spacing:-.025em;margin:0 0 30px;max-width:20em;text-wrap:pretty}.e .small{color:#ffffffa8;margin:0}.e button{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px;min-height:44px}
-@media(min-width:900px){:root{--u:calc(100vw/12)}#q{grid-template-columns:repeat(12,1fr)}.t{padding:28px}.t h2{font-size:clamp(34px,4.3vw,84px)}.t p{font-size:17px}.t .k{font-size:4.4vw;right:26px;top:28px}#hero h1{left:40px;bottom:60px}.g span{font-size:15px;left:20px;right:20px;bottom:16px}#age{left:auto;right:40px;bottom:32px;width:420px}.e{padding:12vw 40px 180px}}
-</style></head><body>
-<section id="hero"><div class="c" data-c="hero"><img class="i" alt="" src="img/jeans.webp"></div><div class="sh"></div><h1>Worn in,<br>not out</h1></section><main id="q"></main>
-<section class="e"><p>This page is made of the same cloth as the clothes. Every visit takes a little colour. What people touch most fades first.</p><button data-open="about">About the workshop</button><p class="small" style="margin-top:40px">Prototype. Stories and prices are placeholders. The shared count is simulated, your own visits are real and stay on this device.</p></section>
-<div id="age"><div><b>Age of this page</b><output></output></div><input type="range" min="0" max="1000" value="0" aria-label="Age of this page"></div>
-<script src="logos.js"></script><script src="data.js"></script><script src="film.js"></script><script src="shop.js"></script>
+#bar{color:#F3EEE0}#bar:before{content:'';position:absolute;inset:0 0 -26px;z-index:-1;background:linear-gradient(#111A32f2 40%,#111A3200)}main h1,main p,footer p,.f{margin:0}
+:root{--indigo:#1C2A4A;--faden:#F3EEE0;--gold:#D9A93A;--ecru:#D9D0BA;--tinte:#17213A}
+html{background:var(--indigo);scrollbar-width:none}html::-webkit-scrollbar{display:none}
+body{font:400 16px/1.5 Hanken,sans-serif;color:var(--faden);background:none;overflow-x:hidden}
+main button,main input,:where(#pult) button{font:inherit;color:inherit;background:none;border:0;padding:0}.sheet{color:var(--ink);background:#fff}
+main :focus-visible,#pult :focus-visible{outline:2px solid var(--gold);outline-offset:5px}
+#stoff,#naht{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}#stoff{z-index:0}#naht{z-index:3}
+main{position:relative;z-index:2;padding:0 16px 190px 40px}
+main header{height:min(86svh,820px);position:relative}
+main header h1,.unsicht{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#titel{position:absolute;left:0;right:0;top:max(92px,calc(env(safe-area-inset-top) + 82px));bottom:150px}
+main header p{position:absolute;bottom:26px;left:0;max-width:17em;font:400 25px/1.24 Mincho,serif;letter-spacing:-.015em}
+#leiste{display:flex;flex-wrap:wrap;gap:14px 12px;align-items:center;padding:16px 0 34px}
+#leiste button{padding:9px 15px;font-weight:600;font-size:17px;transition:color .8s}
+#suche{flex:1 1 230px;padding:9px 4px;font-size:17px;outline:none;min-width:0}#suche::placeholder{color:#c9cede}
+#decke{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:calc((100vw - 56px)/6);gap:7px}
+.f{position:relative;display:block;text-align:left;width:100%;height:100%}
+.f span{position:absolute;left:17px;bottom:17px;padding:5px 10px 6px;background:var(--faden);font-weight:600;font-size:15px;line-height:1.25;color:var(--tinte);transition:opacity .3s;transform:rotate(-.6deg);box-shadow:0 1px 3px #0b122699}
+.f small{display:block;font-weight:400;font-size:14px}
+.weg span{opacity:0}.f[disabled]{cursor:default}
+main footer{padding:60px 0 0;max-width:52ch;font-size:14px}main footer p+p{margin-top:10px}main footer a{color:inherit}
+#pult{position:fixed;z-index:5;left:0;right:0;bottom:0;background:rgba(18,27,51,.985);padding:10px 16px max(12px,env(safe-area-inset-bottom));display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:center}
+#pult #spiel{width:46px;height:46px;border-radius:50%;border:2px dashed var(--faden);display:grid;place-items:center}#spiel svg{width:16px;fill:var(--faden)}
+.zeit{position:relative;padding-top:2px}
+#alter{-webkit-appearance:none;appearance:none;width:100%;height:30px;display:block;cursor:ew-resize;background:repeating-linear-gradient(90deg,var(--faden) 0 11px,transparent 11px 18px) center/100% 3px no-repeat}
+#alter::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--gold);border:3px solid #121B33;box-shadow:0 0 0 2px var(--gold)}
+#alter::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--gold);border:3px solid #121B33}
+.marken{display:flex;justify-content:space-between;font-size:13px;font-weight:600}
+.schalt{grid-column:1/-1;display:flex;gap:8px 18px;justify-content:space-between;font-size:13.5px;flex-wrap:wrap}
+.schalt button{padding:5px 0;display:flex;gap:8px;align-items:center}.schalt button:before{content:"";width:15px;height:15px;border:2px solid var(--faden);border-radius:3px}
+.schalt button[aria-pressed=true]:before{background:var(--faden);box-shadow:inset 0 0 0 2px #121B33}
+#lied{flex:1 1 100%;opacity:.85;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:899px){#lied{display:none}main{padding-bottom:160px}}
+@media(min-width:900px){#titel{top:120px;bottom:180px}main{padding:0 60px 170px 84px}main header p{font-size:32px;bottom:10px}#decke{grid-template-columns:repeat(12,1fr);grid-auto-rows:calc((100vw - 144px)/14)}#pult{grid-template-columns:auto minmax(260px,1fr) auto;padding:12px 60px 14px 84px;gap:0 30px}.schalt{grid-column:auto;max-width:460px}}
+</style></head>
+<body>
+<canvas id="stoff"></canvas><canvas id="naht"></canvas>
+<main><header><h1>Hungry Like a Wolf</h1><div id="titel"></div><p>Old clothes, mended by hand. Touch the cloth. It remembers.</p></header>
+<div id="leiste" role="group" aria-label="Filter"></div><div id="decke"></div>
+<footer><p>White thread is what visitors leave behind. Gold thread shows where the cloth was mended.</p><p>Prototype. Stories, measures, prices and the traces of other visitors are placeholders. Your own stitches stay in this browser. <a href="index.html">All concepts</a></p></footer></main>
+<div id="pult"><button id="spiel" aria-label="Play music"><svg viewBox="0 0 20 20"><path d="M4 2l14 8-14 8z"/></svg></button>
+<div class="zeit"><input id="alter" type="range" min="0" max="3" step="0.01" value="0" aria-label="Age of this page"><div class="marken"><span>Day 1</span><span>Year 1</span><span>Torn</span><span>Mended</span></div></div>
+<div class="schalt"><button id="alle" aria-pressed="true">Everyone's traces</button><button id="du" aria-pressed="true">Your stitches</button></div></div>
+<script src="logos.js"></script><script src="data.js"></script><script src="film.js"></script><script src="shop.js"></script><script src="klang.js"></script><script src="faden-schrift.js"></script>
 <script>
-const $=s=>document.querySelector(s),P=PIECES,by=SHOP.by;
-// [kind, name, columns, rows] first phone, then desktop
-const Q=[['t','boro',4,4,4,4,'i1'],['m','welle',2,4,3,4],['g','hose',3,5,3,5,'#CFD5DB'],['m','tasche',3,3,2,2],['m','nadel',3,2,3,2],['g','shishi',6,6,4,5,'#D5D2C8'],['m','schablone',4,5,3,4],['t','katagami',2,5,2,4,'i3',1],['g','hawl',3,4,3,4,'#E4D6D6'],['g','tee',3,4,3,4,'#D7DADC'],['m','tiger',6,5,4,5],['g','tora',6,5,5,5,'#C9CCC2'],['t','sashiko',3,4,3,3,'i4'],['m','bandana',3,4,3,3],['g','skull',4,5,3,4,'#DCD3C3'],['m','aermel',2,3,2,2],['m','kragen',2,2,2,2],['g','fuji',6,5,5,5,'#D3CDBC'],['m','kranich',3,3,3,3],['m','feder',3,3,2,3],['t','mottainai',6,3,4,3,'i5'],['g','blanket',6,5,4,4,'#CBD0D6'],['m','m65naht',3,4,3,4],['g','lino',3,4,3,4,'#D9DCE0'],['m','lino',6,5,4,4],['m','fahrer',6,4,5,4],['t','wabisabi',6,3,3,4,'i2']];
-const wide=matchMedia('(min-width:900px)'),q=$('#q');
-// Wear: a shared history for everyone, plus what you did yourself
-let me={n:0,t:{}};try{me=Object.assign(me,JSON.parse(localStorage.getItem('hlaw-wear')||'{}'));}catch(e){}me.n++;const keep=()=>{try{localStorage.setItem('hlaw-wear',JSON.stringify(me));}catch(e){}};keep();
-const pop=n=>{let h=7;for(const c of n)h=(h*31+c.charCodeAt(0))%997;return .35+h/997*.9;};
-function cell([k,n,a,b,c,d,x,tall],i){const w=wide.matches,s=`grid-column:span ${w?c:a};grid-row:span ${w?d:b}`,o=`--ox:${-(i*173)%520}px;--oy:${-(i*291)%520}px`;if(k==='m')return`<div style="${s}"><div class="c" data-c="${n}" style="${o}"><img class="i" loading="lazy" alt="${CAPTION[n]}" src="${SHOP.pic(n)}"></div></div>`;if(k==='g'){const p=by(n);return`<div style="${s}"><button class="c g" data-c="g_${n}" data-piece="${n}" style="${o};--bg:${x}"><img class="i" loading="lazy" alt="" src="${SHOP.pic('g_'+n)}"><span><b>${p.name}</b>${euro(p.price)}</span></button></div>`;}const W=WORDS[n];return`<div style="${s}"><button class="c t ${x}" data-c="t_${n}" data-word="${n}" style="${o}"><i class="cl"></i>${tall?`<span class="k" lang="ja">${W[0]}</span><h2 class="sr">${W[1]}</h2>`:`<h2>${W[1]}</h2><p>${W[2].split('. ')[n==='boro'?1:0].replace(/\.?$/,'.')}</p>`}</button></div>`;}
-let age=0;function fade(){document.querySelectorAll('.c').forEach(e=>{const n=e.dataset.c,own=(me.t[n]||0)*.05+me.n*.004;e.style.setProperty('--w',Math.min(1,(1-Math.exp(-age*2.1*pop(n)))*1.02+own*(1-age)).toFixed(3));});const y=age*10;$('#age output').textContent=age<.004?(me.n===1?'Your first visit':'Your visit no. '+me.n):y<1?Math.max(1,Math.round(y*12))+' months':(Math.round(y*2)/2+'').replace('.5','½')+(y<1.25?' year':' years');}
-function lay(){q.innerHTML=Q.map(cell).join('');
- // whatever stays open gets a small patch of plain cloth
- const n=wide.matches?12:6,u=innerWidth/n,o=new Set();let r=0;for(const e of q.children){const a=Math.round(e.offsetLeft/u),b=Math.round(e.offsetTop/u),w=Math.round(e.offsetWidth/u),h=Math.round(e.offsetHeight/u);r=Math.max(r,b+h);for(let y=b;y<b+h;y++)for(let x=a;x<a+w;x++)o.add(x+'_'+y);}
- let f='';for(let y=0;y<r;y++)for(let x=0;x<n;x++){if(o.has(x+'_'+y))continue;let w=1,h=1;while(x+w<n&&w<3&&!o.has(x+w+'_'+y))w++;while(h<2&&y+h<r){let ok=true;for(let i=0;i<w;i++)if(o.has(x+i+'_'+(y+h)))ok=false;if(!ok)break;h++;}for(let j=0;j<h;j++)for(let i=0;i<w;i++)o.add(x+i+'_'+(y+j));const k='i'+[1,4,2,4,1,5,2][(x*3+y*5)%7];f+=`<div style="grid-column:${x+1}/span ${w};grid-row:${y+1}/span ${h}"><div class="c t ${k}" data-c="p${x}_${y}" style="--ox:${-x*91}px;--oy:${-y*67}px"><i class="cl" style="background-size:${620+(x*y*37)%400}px;background-position:${(x*47)%100}% ${(y*61)%100}%"></i></div></div>`;}
- const pos=[...q.children].map(e=>[Math.round(e.offsetLeft/u)+1,Math.round(e.offsetTop/u)+1,Math.round(e.offsetWidth/u),Math.round(e.offsetHeight/u)]);[...q.children].forEach((e,i)=>{const p=pos[i];e.style.gridColumn=p[0]+' / span '+p[2];e.style.gridRow=p[1]+' / span '+p[3];});q.insertAdjacentHTML('beforeend',f);fade();}lay();wide.addEventListener('change',lay);
-$('#age input').oninput=e=>{age=(e.target.value/1000)**1.25;fade();};
-document.addEventListener('pointerdown',e=>{const c=e.target.closest('.c');if(!c)return;me.t[c.dataset.c]=(me.t[c.dataset.c]||0)+1;keep();fade();});
-addEventListener('scroll',()=>$('#bar').classList.toggle('s',scrollY>innerHeight-70),{passive:true});window.TEST={get age(){return age;},me};
+const $=s=>document.querySelector(s),clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),mix=(a,b,t)=>a+(b-a)*t;const ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches,HANDY=()=>innerWidth<900;
+let sd=7;const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647;};const hs=(a,b=0)=>{const x=Math.sin(a*127.1+b*311.7)*43758.5;return x-Math.floor(x);};
+// ---------- Die Decke: [Stück oder Material, Spalten, Zeilen mobil, Spalten, Zeilen Desktop, Grundstoff, Nutzung] ----------
+const ECRU=[.85,.81,.72],INDIGO=[.16,.23,.42],SAND=[.72,.64,.50],GRAU=[.55,.58,.62],HELL=[.52,.62,.76],ROST=[.62,.27,.17];
+const P=[['shishi',6,7,5,6,ECRU,.95],['m:welle',3,3,3,3,0,.5],['m:kranich',3,3,4,3,0,.35],['tee',4,5,3,5,HELL,.5],['m:jeans',2,5,2,4,0,.8],['tora',6,5,7,5,GRAU,1],['m:m65naht',6,3,5,3,0,.6],['hawl',4,6,4,6,ECRU,.8],['m:nadel',2,3,2,3,0,.2],['m:indigo',2,3,3,3,0,.9],['hose',3,6,3,6,ECRU,.8],['m:schablone',3,6,3,4,0,.4],['fuji',6,5,6,5,SAND,.6],['m:tasche',3,4,3,4,0,.7],['skull',3,4,3,4,HELL,.75],['blanket',6,5,6,5,ECRU,.45],['lino',4,5,3,4,ROST,.65],['m:bandana',2,5,3,4,0,.3]];
+const decke=$('#decke'),FL=[];
+const css=document.createElement('style');let regeln='',gross='';
+P.forEach(([id,a,b,c,d,g,n],i)=>{const m=id.startsWith('m:'),s=!m&&PIECES.find(x=>x.id===id);const e=document.createElement('button');e.className='f';e.id='f'+i;regeln+=`#f${i}{grid-column:span ${a};grid-row:span ${b}}`;gross+=`#f${i}{grid-column:span ${c};grid-row:span ${d}}`;
+ if(m){e.tabIndex=-1;e.setAttribute('aria-hidden','true');}else{e.innerHTML=`<span>${s.name}<small>${euro(s.price)}</small></span>`;if(g===INDIGO||g===ROST)e.style.setProperty('--l','#F3EEE0');}
+ decke.append(e);const f={e,s,m,g:g||ECRU,nutz:n,i,saat:hs(i,3)*50,src:m?id.slice(2):'g_'+id,offen:0,da:0,zeig:1,z:1,griff:0};FL.push(f);e.addEventListener('click',ev=>tipp(f,ev));});
+css.textContent=regeln+`@media(min-width:900px){${gross}}#decke{grid-auto-flow:dense}`;document.head.append(css);
+// ---------- WebGL: gewebter Stoff ----------
+const cv=$('#stoff'),gl=cv.getContext('webgl2',{alpha:true,premultipliedAlpha:true,antialias:true});
+const VS=`#version 300 es
+in vec2 p;out vec2 v;uniform vec4 r;uniform vec2 vp;uniform float heb,dreh;void main(){v=p;float rand=16.;vec2 s=r.zw+rand*2.;vec2 q=(p-.5)*s*(1.+heb*.05);float c=cos(dreh),d=sin(dreh);q=mat2(c,d,-d,c)*q;vec2 x=r.xy+r.zw*.5+q;v=(p*s-rand)/r.zw;gl_Position=vec4(x/vp*2.-1.,0.,1.);gl_Position.y*=-1.;}`;
+const G=`#version 300 es
+precision highp float;in vec2 v;out vec4 o;uniform vec4 r;uniform vec2 vp;uniform float t,alt,nutz,saat,art,sicht,bildr,heb,scroll,dpr;uniform vec3 grund;uniform sampler2D bild;uniform vec4 griff[12];
+float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fb(vec2 p){return n(p)*.5+n(p*2.1+3.)*.27+n(p*4.3+7.)*.15+n(p*8.7)*.08;}
+// Köper: Faden über Faden, mit Dickenschwankung
+vec2 weben(vec2 p,float g){p/=g;float zeile=floor(p.y);float k=fract(p.x*.30+zeile*.25);float ob=smoothstep(.0,.2,k)*smoothstep(1.,.72,k);float ry=1.-pow(abs(fract(p.y)-.5)*2.,2.6);float dick=.86+.28*n(vec2(p.x*.05,zeile*1.7));return vec2(ob*ry*dick,n(vec2(zeile*.9,p.x*.04)));}
+vec3 welle(vec2 p){p/=30.;vec3 c=vec3(.10,.16,.36);float q=9.;for(int j=-2;j<=2;j++){float y=floor(p.y*2.)+float(j);float off=mod(y,2.)*.5;float x=floor(p.x-off)+.5+off;vec2 m=vec2(x,(y+1.)*.5+.25);float d=length(p-m);if(d<.56&&p.y<m.y+.56){float b=fract(d*5.4);float s=smoothstep(.36,.46,b)*smoothstep(.92,.82,b);c=mix(vec3(.10,.16,.36),vec3(.90,.88,.80),s);}}return c;}
+void main(){vec2 px=v*r.zw;vec2 se=vec2(px.x+r.x,px.y+r.y+scroll);float g=dpr>1.5?2.05:2.5;
+ if(art<.5){ // Grundstoff aus großen geflickten Bahnen
+  float ze=floor(se.y/310.+.3*sin(se.x*.004));float te=.32+.4*h(vec2(ze,4.));float sp=step(te*vp.x,se.x);float id=h(vec2(ze,sp*7.+2.));vec2 w=weben(se,g);
+  vec3 c=mix(vec3(.075,.108,.205),vec3(.135,.195,.335),id);float ab=fb(se*.0045+id*9.);c*=.82+.5*ab;float hell=smoothstep(.52,.80,fb(se*.006+20.))*(.25+.25*alt)*nutz;
+  vec3 kette=c*(.55+.75*w.x);c=mix(kette,vec3(.62,.68,.78)*(.5+.6*w.x),hell*.8*(.4+.6*w.y));
+  for(int i=0;i<12;i++)if(griff[i].w>0.){vec2 d=(se-griff[i].xy)/griff[i].z;c=mix(c,vec3(.74,.78,.84)*(.45+.65*w.x),exp(-dot(d,d)*2.2)*griff[i].w*.7);}
+  float nx=abs(se.x-te*vp.x);c*=1.-.5*exp(-nx*.35);float ny=fract(se.y/310.+.3*sin(se.x*.004));c*=1.-.45*exp(-min(ny,1.-ny)*110.);o=vec4(c,1.);return;}
+ vec2 w=weben(se*vec2(1.,1.)+saat*9.,g*(.72+.2*h(vec2(saat,1.))));float W=nutz*smoothstep(0.,1.6,alt);
+ // ausgefranster Rand
+ vec2 e=min(px,r.zw-px);float kante=min(e.x,e.y);float fr=(n(se*.55+saat)*.6+n(se*vec2(1.7,.13)+saat)*.6+n(se*vec2(.13,1.7))*.4)*(1.5+13.*W);float a=smoothstep(-1.2,1.2,kante-fr+3.);
+ vec3 c=grund;vec3 f=vec3(0.);
+ if(art<1.5){float R=r.z/r.w;vec2 q=v-.5;q*=R>bildr?vec2(R/bildr,1.):vec2(1.,bildr/R);q=q/.90+vec2(.5,.47);q.y+=.0;if(q.x>.0&&q.y>.0&&q.x<1.&&q.y<1.){vec4 k=texture(bild,q);float sch=texture(bild,q-vec2(.012,.016)).a;c*=1.-.35*sch*(1.-k.a);c=mix(c,k.rgb,smoothstep(.3,.7,k.a));}}
+ else if(art<2.5){float R=r.z/r.w;vec2 q=v-.5;q*=R>bildr?vec2(1.,bildr/R):vec2(R/bildr,1.);q=q*.94+.5;c=texture(bild,clamp(q,0.,1.)).rgb;}
+ float l=dot(c,vec3(.3,.59,.11));float ab=fb(v*vec2(3.,2.6)+saat);float bl=W*smoothstep(.30,.78,ab)*.75;for(int i=0;i<12;i++)if(griff[i].w>0.){vec2 d=(se-griff[i].xy)/griff[i].z;bl=max(bl,exp(-dot(d,d)*2.2)*griff[i].w*.8);}
+ vec3 blass=mix(vec3(l),c,.45)*.62+vec3(.40,.385,.35);c=mix(c,blass,bl*(.45+.55*w.y));
+ float weave=art<1.5?.90:.94;c*=weave+(1.12-weave)*w.x;c=mix(c,vec3(.93,.90,.83),bl*bl*.5*(1.-w.x));c*=1.-.35*exp(-max(kante-fr,0.)*.16);
+ // Riss
+ float rf=fb(v*vec2(2.2,5.5)*vec2(r.z/r.w,1.)+saat*1.3)+.12*fb(v*24.+saat)-.55*pow(abs(v.y-.36-.3*h(vec2(saat,9.))),1.2)*2.-.12*abs(v.x-.5);float weit=mix(1.4,.60-.10*nutz,smoothstep(1.05,2.,alt));weit+=art<1.5?.085:0.;float gold=smoothstep(2.05,2.95,alt);float loch=smoothstep(weit,weit+.012,rf);
+ if(rf>weit-.10&&alt>1.05){float tief=smoothstep(weit,weit+.07,rf);vec3 u=welle(se)*(.72+.4*w.x)*(.45+.55*tief);float fas=smoothstep(.45,.75,n(se*vec2(.12,1.5)+saat))*(1.-smoothstep(weit+.012,weit+.10,rf));c=mix(c,u,loch);vec3 fa=vec3(.93,.91,.85)*(.7+.4*n(se*vec2(.5,2.)));c=mix(c,fa,fas*smoothstep(weit-.02,weit+.02,rf)*.95);
+  float ra=1.-smoothstep(.008,.026,abs(rf-weit-.008));float zug=step(v.x,gold*1.25);vec3 go=mix(vec3(.55,.36,.08),vec3(1.,.83,.42),.35+.65*n(se*vec2(.35,.9)+t*.0))*(.75+.4*w.x);c=mix(c,go,ra*gold*zug);
+  vec2 q=vec2(se.x+se.y*.16,se.y)/vec2(25.,14.);q.x+=mod(floor(q.y),2.)*.5+.3*h(vec2(floor(q.y),saat));vec2 k=fract(q);float sti=smoothstep(.12,.2,k.x)*smoothstep(.74,.66,k.x)*smoothstep(.27,.38,k.y)*smoothstep(.73,.62,k.y);float nah=smoothstep(weit-.045,weit-.02,rf);float an=step(h(floor(q))*.35+v.x*.75,gold*1.12);c=mix(c,go*1.08,sti*nah*an*gold);c*=1.-.25*nah*an*gold*(1.-sti)*smoothstep(.55,.95,k.y)*loch;}
+ float schat=1.-smoothstep(-15.,3.,-kante);a*=1.;c=mix(c,c*1.06,heb);
+ float s2=mix(.10,1.,sicht);o=vec4(c*a*s2,a*s2);if(a<.99){float sh=exp(-max(-(kante),0.)*.32)*.42*(1.-a)*s2;o=vec4(o.rgb,a*s2+sh*(1.-a*s2));}}`;
+function prog(){const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,G]]){const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(x));gl.attachShader(p,x);}gl.bindAttribLocation(p,0,'p');gl.linkProgram(p);const u={},k=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);for(let i=0;i<k;i++){const a=gl.getActiveUniform(p,i).name;u[a.replace('[0]','')]=gl.getUniformLocation(p,a);}return{p,u};}
+const PR=prog(),U=PR.u;gl.useProgram(PR.p);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([0,0,1,0,0,1,1,1]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+function lade(f){if(f.lad)return;f.lad=1;const i=new Image();i.onload=()=>{f.br=i.width/i.height;const mx=HANDY()?1000:1300,q=Math.min(1,mx/Math.max(i.width,i.height)),k=document.createElement('canvas');k.width=i.width*q;k.height=i.height*q;const kx=k.getContext('2d');kx.imageSmoothingQuality='high';kx.drawImage(i,0,0,k.width,k.height);f.t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,f.t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,k);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);f.da=1;schmutz=1;};i.src='img/'+f.src+'.webp';}
+// ---------- Stiche ----------
+const nc=$('#naht'),x=nc.getContext('2d');let W,H,D,schmutz=1;const WEISS='#F3EEE0',GOLD='#E0B04A';
+function stich(x1,y1,x2,y2,f,d,c){c=c||x;const mx=(x1+x2)/2,my=(y1+y2)/2,nx=-(y2-y1)*.05,ny=(x2-x1)*.05;c.lineCap='round';c.strokeStyle='rgba(5,9,22,.55)';c.lineWidth=d+1;c.beginPath();c.moveTo(x1+.8,y1+1.8);c.quadraticCurveTo(mx+nx+.8,my+ny+2.2,x2+.8,y2+1.8);c.stroke();c.strokeStyle=f;c.lineWidth=d;c.beginPath();c.moveTo(x1,y1);c.quadraticCurveTo(mx+nx,my+ny-.6,x2,y2);c.stroke();if(d>2.4){c.strokeStyle='rgba(255,255,255,.5)';c.lineWidth=d*.34;c.beginPath();c.moveTo(x1,y1-d*.17);c.quadraticCurveTo(mx+nx,my+ny-.6-d*.17,x2,y2-d*.17);c.stroke();c.strokeStyle='rgba(60,48,20,.28)';c.lineWidth=.8;const l=Math.hypot(x2-x1,y2-y1),a=(x2-x1)/l,b=(y2-y1)/l,k=Math.max(2,l/4|0);c.beginPath();for(let i=1;i<k;i++){const q=i/k,px=x1+(x2-x1)*q,py=y1+(y2-y1)*q;c.moveTo(px-a*1.2+b*d*.4,py-b*1.2-a*d*.4);c.lineTo(px+a*1.2-b*d*.4,py+b*1.2+a*d*.4);}c.stroke();}}
+// Weg in Stiche zerlegen: Handarbeit, also leicht ungleich
+function naehen(weg,lg,lu,saat){const o=[];let rest=0,an=true,l=lg,k=saat*100|0,ax,ay;for(const s of weg){for(let i=1;i<s.length;i++){let[x1,y1]=s[i-1],[x2,y2]=s[i];let L=Math.hypot(x2-x1,y2-y1),p=0;if(i===1){rest=0;an=true;l=lg*(.8+.4*hs(k++));ax=x1;ay=y1;}while(L-p>l-rest){p+=l-rest;rest=0;const px=mix(x1,x2,p/L),py=mix(y1,y2,p/L);if(an)o.push([ax+(hs(k)-.5)*1.5,ay+(hs(k+1)-.5)*1.5,px+(hs(k+2)-.5)*1.5,py+(hs(k+3)-.5)*1.5]);k+=4;an=!an;l=(an?lg:lu)*(.78+.44*hs(k++));ax=px;ay=py;}rest+=L-p;}if(an&&rest>lg*.3){const e=s[s.length-1];o.push([ax,ay,e[0],e[1]]);}}return o;}
+function schrift(t,X,Y,b,hmax){const Z=window.FADENSCHRIFT;let w=0;const g=[...t].map(c=>{const z=Z[c]||Z[' '];const q=[z,w];w+=(c===' '?11:z.w+5.5);return q;});w-=5.5;const k=Math.min(b/w,hmax/21),q=Math.min(hmax/21,k*1.75);const o=[];g.forEach(([z,dx])=>z.s.forEach(s=>o.push(s.map(([a,c])=>[X+(a+dx)*k,Y+(c+12)*q]))));return{o,w:w*k,h:21*q};}
+let titelS=[],randS=[];
+function maase(){W=innerWidth;H=innerHeight;D=Math.min(devicePixelRatio||1,HANDY()?1.8:1.5);for(const c of[cv,nc]){c.width=W*D;c.height=H*D;}const sy=scrollY;
+ const b=$('#titel').getBoundingClientRect(),z=HANDY()?['HUNGRY','LIKE A','WOLF']:['HUNGRY','LIKE A WOLF'];titelS=[];let y=b.top+sy;const hz=(b.height-(z.length-1)*(HANDY()?26:46))/z.length;z.forEach((t,i)=>{const s=schrift(t,b.left,y,b.width,hz);const lg=HANDY()?12:22;titelS.push(...naehen(s.o,lg,lg*.55,i+2));y+=s.h+(HANDY()?26:46);});
+ FL.forEach(f=>{const r=f.e.getBoundingClientRect();f.r=[r.left,r.top+sy,r.width,r.height];const a=9,[X,Y,w,h]=f.r;const weg=[[[X+a,Y+a],[X+w-a,Y+a],[X+w-a,Y+h-a],[X+a,Y+h-a],[X+a,Y+a]]];f.s1=naehen(weg,11,7,f.i+1);f.s2=[];if(f.m&&f.i%3!==1){const dy=15;for(let yy=Y+a+dy;yy<Y+h-a-6;yy+=dy)f.s2.push(...naehen([[[X+a+8,yy],[X+w-a-8,yy+(hs(yy)-.5)*3]]],8,9,yy));}});schmutz=1;}
+// eigene Stiche
+let eigen=[];try{eigen=JSON.parse(localStorage.getItem('hlaw-stiche')||'[]');}catch(e){}const merk=()=>{try{localStorage.setItem('hlaw-stiche',JSON.stringify(eigen.slice(-160)));}catch(e){}};
+let griffe=[];function griff(px,py,s){griffe.unshift({x:px,y:py,r:HANDY()?46:70,s});griffe.length=Math.min(12,griffe.length);schmutz=1;}
+function setzStich(px,py){const f=FL.find(f=>f.r&&px>f.r[0]&&py>f.r[1]&&px<f.r[0]+f.r[2]&&py<f.r[1]+f.r[3]);const w=(hs(eigen.length)-.5)*.5;for(let i=-1;i<=1;i++)eigen.push({f:f?f.i:-1,x:f?(px-f.r[0])/f.r[2]:px/W,y:f?(py-f.r[1])/f.r[3]:py,o:i*9,w,t:performance.now()+(i+1)*110});merk();KLANG.stich();schmutz=1;}
+// ---------- Filter und Suche ----------
+let filter='All',such='',alter=0,mitAllen=1,mitDir=1;const nutzF={All:.95,Sweater:.75,Jacket:1,Tee:.3,Trousers:.5};const le=$('#leiste'),FB={};
+Object.keys(nutzF).forEach(k=>{const b=document.createElement('button');b.textContent=k;b.setAttribute('aria-pressed',k===filter);b.onclick=()=>{filter=k;nutzF[k]=Math.min(1.2,nutzF[k]+.08);b.naht=performance.now();Object.entries(FB).forEach(([n,q])=>q.setAttribute('aria-pressed',n===k));sieben();};FB[k]=b;b.naht=0;b.loch=naehen;le.append(b);});
+const su=document.createElement('input');su.id='suche';su.type='search';su.placeholder='Cloth, place or name';su.setAttribute('aria-label','Search');su.oninput=()=>{such=su.value.toLowerCase();sieben();KLANG.stich();};le.append(su);
+function sieben(){FL.forEach(f=>{const ok=f.m?filter==='All'&&!such:(filter==='All'||f.s.type===filter)&&(!such||(f.s.name+f.s.cloth+f.s.place+f.s.type).toLowerCase().includes(such));f.zeig=ok?1:0;f.e.classList.toggle('weg',!ok);if(!f.m)f.e.disabled=!ok;});schmutz=1;}
+// ---------- Bedienung ----------
+const al=$('#alter');let film=ruhig?0:1,ft=0;al.oninput=()=>{film=0;alter=+al.value;schmutz=1;};
+$('#alle').onclick=e=>{mitAllen^=1;e.currentTarget.setAttribute('aria-pressed',!!mitAllen);schmutz=1;};$('#du').onclick=e=>{mitDir^=1;e.currentTarget.setAttribute('aria-pressed',!!mitDir);schmutz=1;};
+const lied=new Audio('snd/room.mp3');lied.loop=true;lied.volume=.7;lied.preload='none';let spielt=false;$('#spiel').onclick=()=>{spielt=!spielt;spielt?lied.play().catch(()=>{}):lied.pause();$('#spiel').setAttribute('aria-label',spielt?'Pause music':'Play music');$('#spiel path').setAttribute('d',spielt?'M3 2h5v16H3zM12 2h5v16h-5z':'M4 2l14 8-14 8z');};
+function tipp(f,ev){const px=ev.clientX||f.r[0]+f.r[2]/2,py=(ev.clientY||f.r[1]-scrollY+f.r[3]/2)+scrollY;griff(px,py,.9);setzStich(px,py);if(f.m)return;f.auf=performance.now();schmutz=1;setTimeout(()=>oeffne(f),ruhig?0:620);}
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&Math.random()<.10&&e.target.closest('main'))griff(e.clientX,e.clientY+scrollY,.28);},{passive:true});
+document.querySelector('main header').addEventListener('click',e=>{griff(e.clientX,e.clientY+scrollY,.8);setzStich(e.clientX,e.clientY+scrollY);});
+function oeffne(f){SHOP.piece(f.s.id);}
+function vonId(id){const f=FL.find(f=>f.s&&f.s.id===id);if(f){scrollTo({top:f.r[1]-90});f.auf=performance.now();schmutz=1;setTimeout(()=>oeffne(f),ruhig?0:520);}}
+SHOP.enter=id=>{FL.forEach(f=>{if(f.auf&&f.s.id!==id)f.auf=0;});lied.pause();};
+SHOP.left=id=>{const f=FL.find(f=>f.s&&f.s.id===id);if(f){f.auf=0;f.zurueck=performance.now();}schmutz=1;if(spielt)lied.play().catch(()=>{});};
+// ---------- Bild ----------
+let vor=performance.now(),ls=-1,zt=0;
+function nadel(X,Y,w){x.save();x.translate(X,Y);x.rotate(w);x.strokeStyle='rgba(0,0,0,.5)';x.lineWidth=4;x.lineCap='round';x.beginPath();x.moveTo(1.5,2);x.lineTo(1.5,38);x.stroke();const g=x.createLinearGradient(-2,0,2,0);g.addColorStop(0,'#8f969f');g.addColorStop(.5,'#fff');g.addColorStop(1,'#7e858e');x.fillStyle=g;x.beginPath();x.moveTo(-1.8,0);x.quadraticCurveTo(0,-4,1.8,0);x.lineTo(1.4,24);x.lineTo(0,40);x.lineTo(-1.4,24);x.fill();x.fillStyle='#101830';x.beginPath();x.ellipse(0,4,.8,3,0,0,7);x.fill();x.restore();}
+function bild(t){const dt=Math.min(.05,(t-vor)/1000);vor=t;zt+=dt;const sy=scrollY;
+ if(film){ft+=dt;const z=clamp((ft-1.4)/4.2);alter=1.35*z*z*(3-2*z);al.value=alter;schmutz=1;if(z>=1)film=0;}
+ let laeuft=ft<2.6&&!ruhig;FL.forEach(f=>{const d=f.zeig-f.z;if(Math.abs(d)>.004){f.z+=d*(1-Math.exp(-dt*8));laeuft=1;}else f.z=f.zeig;if(f.auf||t-(f.zurueck||-9e9)<900)laeuft=1;});if(eigen.length&&t-eigen[eigen.length-1].t<500)laeuft=1;Object.values(FB).forEach(b=>{if(t-b.naht<700)laeuft=1;});ft+=film?0:dt;
+ if(schmutz||laeuft||sy!==ls){ls=sy;schmutz=0;malen(t,sy);}
+ if(!window.HALT)requestAnimationFrame(bild);}
+function malen(t,sy){const A=mitAllen?alter:Math.min(alter,.0),NU=mitAllen;gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(U.vp,W,H);gl.uniform1f(U.scroll,sy);gl.uniform1f(U.dpr,D);gl.uniform1f(U.t,0);gl.uniform1f(U.alt,A);const ga=new Float32Array(48);if(mitDir)griffe.forEach((g,i)=>ga.set([g.x,g.y,g.r,g.s],i*4));gl.uniform4fv(U.griff,ga);
+ gl.uniform4f(U.r,0,0,W,H);gl.uniform1f(U.art,0);gl.uniform1f(U.nutz,1);gl.uniform1f(U.heb,0);gl.uniform1f(U.dreh,0);gl.uniform1f(U.saat,0);gl.uniform1f(U.sicht,1);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+ x.setTransform(D,0,0,D,0,0);x.clearRect(0,0,W,H);
+ for(const f of FL){const[X,Y,w,h]=f.r,y=Y-sy;if(y>H+700||y+h<-500)continue;lade(f);if(y>H+20||y+h<-20)continue;const auf=f.auf?clamp((t-f.auf)/620):0;gl.uniform4f(U.r,X,y,w,h);gl.uniform1f(U.art,f.da?(f.m?2:1):1.2);gl.uniform1f(U.bildr,f.br||1);gl.uniform3f(U.grund,...f.g);gl.uniform1f(U.nutz,f.nutz);gl.uniform1f(U.saat,f.saat);gl.uniform1f(U.sicht,f.z);gl.uniform1f(U.heb,auf);gl.uniform1f(U.dreh,(hs(f.i,8)-.5)*.022+auf*.03);if(f.da){gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,f.t);gl.uniform1i(U.bild,0);if(f.da)gl.drawArrays(gl.TRIANGLE_STRIP,0,4);}
+  const rein=ruhig?1:clamp((H-y)/(Math.min(h,H)*.8)),zr=f.zurueck?clamp((t-f.zurueck)/850):1,n=f.s1.length*Math.min(rein,zr),weg=auf*f.s1.length;f.s1.forEach((s,i)=>{if(i<weg||i>n)return;if(s[1]-sy<-20||s[1]-sy>H+20)return;const lose=A>1.1&&hs(i,f.i)<(Math.min(A,2)-1.1)*.42*f.nutz;if(lose&&A<2.2)return;stich(s[0],s[1]-sy,s[2],s[3]-sy,lose?GOLD:WEISS,3);});x.globalAlpha=.25+.75*f.z;const dichte=clamp(.35+A*.45);f.s2.forEach((s,i)=>{if(hs(i,f.i+5)>dichte*rein)return;if(s[1]-sy<-20||s[1]-sy>H+20)return;stich(s[0],s[1]-sy,s[2],s[3]-sy,WEISS,2.6);});x.globalAlpha=1;}
+ // Titel wird beim Laden genäht
+ if(sy<H){const n=ruhig?1:clamp(ft/2.3);const m=titelS.length*n;titelS.forEach((s,i)=>{if(i>m)return;const lose=A>1.5&&hs(i,77)<(Math.min(A,2)-1.5)*.34;if(lose&&A<2.3)return;stich(s[0],s[1]-sy,s[2],s[3]-sy,lose?GOLD:WEISS,HANDY()?4.6:8);});if(n<1&&n>0){const s=titelS[Math.min(titelS.length-1,m|0)];nadel(s[2],s[3]-sy,Math.atan2(s[3]-s[1],s[2]-s[0])-1.57);}}
+ // Filter: umnäht, abgegriffen, mit Einstichlöchern
+ const lb=le.getBoundingClientRect();if(lb.bottom>0&&lb.top<H){Object.entries(FB).forEach(([k,b])=>{const r=b.getBoundingClientRect(),g=clamp(nutzF[k]*A/1.6)*.9;b.style.color=`rgb(${mix(243,150,g*.55)|0},${mix(238,168,g*.55)|0},${mix(224,205,g*.55)|0})`;const s=naehen([[[r.left,r.top],[r.right,r.top],[r.right,r.bottom],[r.left,r.bottom],[r.left,r.top]]],9,6,k.length);if(k===filter){const n=ruhig?1:clamp((t-b.naht)/600);s.forEach((q,i)=>i<=s.length*(b.naht?n:1)&&stich(...q,WEISS,3));b.gewesen=1;}else if(b.gewesen){x.fillStyle='rgba(4,8,20,.8)';s.forEach(q=>{x.beginPath();x.arc(q[0],q[1],1.5,0,7);x.arc(q[2],q[3],1.5,0,7);x.fill();});}});
+  const r=su.getBoundingClientRect(),n=Math.max(4,su.value.length*2+4);naehen([[[r.left+2,r.bottom],[r.right-2,r.bottom]]],9,6,3).forEach((q,i)=>{if(i<n)stich(...q,document.activeElement===su?GOLD:WEISS,3);else{x.fillStyle='rgba(4,8,20,.7)';x.beginPath();x.arc(q[0],q[1],1.4,0,7);x.fill();}});}
+ // deine Stiche
+ if(mitDir)eigen.forEach((s,i)=>{let X,Y;if(s.f>=0){const f=FL[s.f];if(!f||f.z<.5)return;X=f.r[0]+s.x*f.r[2];Y=f.r[1]+s.y*f.r[3];}else{X=s.x*W;Y=s.y;}Y+=s.o-sy;if(Y<-20||Y>H+20)return;const k=s.t>1e3&&t<s.t+260&&t>s.t-2000?clamp((t-s.t)/260):1;if(k<=0)return;const l=9,c=Math.cos(s.w),d=Math.sin(s.w);for(let j=-1;j<=1;j++){const ox=X+j*19+(hs(i,j)-.5)*4;stich(ox-l*c*.6,Y-l*d*.6+j*19*d,mix(ox-l*c*.6,ox+l*c*.6,k),mix(Y-l*d*.6,Y+l*d*.6,k)+j*19*d,WEISS,3.1);}});
+ // Scrollfaden
+ const ma=document.documentElement.scrollHeight-H,p=ma>0?clamp(sy/ma):0,X=HANDY()?20:42,o=HANDY()?82:112,u=H-(HANDY()?165:130),ye=mix(o,u,p);naehen([[[X,o],[X,u]]],12,8,9).forEach(s=>{if(s[3]<=ye)stich(...s,A>2.4&&hs(s[1]|0,3)<.25?GOLD:WEISS,3.4);else{x.fillStyle='rgba(4,8,20,.6)';x.beginPath();x.arc(s[0],s[1],1.4,0,7);x.fill();}});nadel(X+1,ye+2,.10);}
+window.TEST={setA(a){film=0;ft=9;alter=a;al.value=a;schmutz=1;},oeffne:i=>oeffne(FL[i]),vonId,setzStich,griff};
+addEventListener('resize',maase);addEventListener('scroll',()=>{schmutz=1;},{passive:true});
+eigen.forEach(s=>s.t=0);maase();requestAnimationFrame(bild);document.fonts.ready.then(maase);setTimeout(maase,600);
 </script></body></html>
