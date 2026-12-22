@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="data:,"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0b0a0a">
+<title>Hungry Like a Wolf · Roadmovie</title>
+<style>
+@font-face{font-family:Archivo;src:url(font/archivo-latin-standard-normal.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:block}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+:root{--rot:#E3231B;--blau:#1C3FB4;--weiss:#F4F1EA;--schwarz:#0B0A0A;--gelb:#F5D547}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:var(--schwarz);color:var(--weiss)}
+body{font:500 15px/1.4 Archivo,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--gelb);outline-offset:3px}
+#film{position:fixed;left:0;right:0;top:0;bottom:var(--radio);overflow:hidden;background:#000;cursor:pointer}
+#gl{position:absolute;inset:0;width:100%;height:100%}
+#wort{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 5vw;pointer-events:none;font-weight:800;font-stretch:100%;line-height:.86;letter-spacing:-.035em;text-transform:uppercase}
+#wort span{display:block;white-space:nowrap}
+#wort i{font-style:normal;display:inline-block}
+#unter{position:absolute;left:6vw;right:6vw;bottom:5.5%;text-align:center;font-size:clamp(18px,4.8vw,30px);line-height:1.25;font-weight:600;color:var(--gelb);text-shadow:0 0 3px #000,0 1px 2px #000,0 0 14px #0009;pointer-events:none;text-wrap:balance}
+#kopf{position:absolute;top:max(14px,env(safe-area-inset-top));left:16px;right:16px;display:flex;justify-content:space-between;align-items:center;pointer-events:none;mix-blend-mode:difference;font-weight:700;font-size:15px;color:#fff}
+#kopf>*{pointer-events:auto;padding:6px 0}
+#akte{position:absolute;inset:0;background:var(--weiss);color:var(--schwarz);display:none;overflow:auto;touch-action:pan-y;user-select:text;-webkit-user-select:text;cursor:default}
+#akte.auf{display:block}
+.blatt{min-height:100%;display:grid;grid-template-columns:1fr;align-content:start}
+.bild{position:relative;height:min(52vh,560px);overflow:hidden;display:grid;place-items:center}
+.bild img{height:94%;max-width:92%;object-fit:contain}
+.text{padding:20px 18px 34px;display:grid;gap:16px;align-content:start}
+.text h2{font-size:clamp(52px,15vw,128px);line-height:.84;letter-spacing:-.045em;font-weight:850;text-transform:uppercase;margin-left:-.04em}
+.text dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;font-size:16px}
+.text dt{font-weight:750}.text dd{margin:0;max-width:52ch}
+.kaufzeile{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.kauf{background:var(--rot);color:#fff;font-weight:800;font-size:19px;padding:15px 24px}
+.kauf.ja{background:var(--blau)}
+.zurueck{font-weight:700;text-decoration:underline;text-underline-offset:4px;padding:10px 0}
+.notiz{font-size:12.5px;opacity:.75;max-width:60ch}
+#radio{position:fixed;left:0;right:0;bottom:0;height:var(--radio);background:#171310;display:grid;grid-template-columns:auto 1fr auto;align-items:stretch;padding-bottom:env(safe-area-inset-bottom);border-top:1px solid #000}
+:root{--radio:116px}
+#skala{position:relative;touch-action:none;cursor:ew-resize;overflow:hidden;background:#F0D9A0;color:#2a1a08;margin:10px 0;border-radius:3px;box-shadow:inset 0 0 26px #a8611166}
+#skala canvas{position:absolute;inset:0;width:100%;height:100%}
+.knopf{width:74px;height:74px;margin:auto 12px;border-radius:50%;background:#2c2521;border:3px solid #0a0807;box-shadow:inset 0 2px 0 #55483f;display:grid;place-items:center;align-self:center;font-weight:750;font-size:12px;line-height:1.1}
+.knopf svg{width:22px;fill:var(--weiss)}
+#dreh{position:relative;touch-action:none}#dreh:after{content:"";position:absolute;width:5px;height:20px;background:var(--rot);top:5px;left:calc(50% - 2.5px);transform-origin:50% 29px;transform:rotate(var(--w,0deg))}
+#dreh{font-size:12px;padding-top:26px}
+#jetzt{position:absolute;left:10px;bottom:6px;right:10px;font-size:12px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+@media(max-width:520px){.knopf{width:60px;height:60px;margin:auto 8px}#dreh:after{height:15px;transform-origin:50% 22px}#dreh{padding-top:26px;font-size:11px}}
+@media(min-width:900px){:root{--radio:128px}.blatt{grid-template-columns:1fr 1fr;grid-template-rows:1fr;height:100%;align-content:stretch}.bild{height:auto;min-height:100%}.text{padding:70px 48px 34px;align-content:center}#wort{padding:0 4vw}}
+#zurAkte{background:var(--weiss);color:#0b0a0a;padding:9px 15px!important;font-weight:750}#kopf{mix-blend-mode:normal}#kopf b{text-shadow:0 0 6px #0008}
+</style></head>
+<body>
+<main id="film" aria-label="Film. Tippen schneidet zur nächsten Einstellung."><canvas id="gl"></canvas><div id="wort" aria-hidden="true"></div><p id="unter" aria-live="polite"></p>
+<div id="kopf"><b>Hungry Like a Wolf</b><button id="zurAkte">Das Stück</button></div></main>
+<section id="akte" aria-label="Produktakte"></section>
+<div id="radio"><button class="knopf" id="ab" aria-label="Film ab"><svg viewBox="0 0 20 20"><path d="M4 2l14 8-14 8z"/></svg></button>
+<div id="skala" role="slider" tabindex="0" aria-label="Sender und Station wählen"><canvas></canvas><div id="jetzt"></div></div><button class="knopf" id="dreh" aria-label="Nächste Station">Weiter</button></div>
+<script src="daten.js"></script><script src="klang.js"></script>
+<script>
+const $=s=>document.querySelector(s),clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),mix=(a,b,t)=>a+(b-a)*t;const ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const R='#E3231B',BL='#1C3FB4',WE='#F4F1EA',SW='#0B0A0A',GE='#F5D547';const st=id=>STUECKE.find(s=>s.id===id);
+// Einstellungen: b=Bild v=Video s=Schnittbild w=Worttafel k=Kleidung auf Farbe. farbe: 0 natur 1 orange/türkis 2 neonrot 3 nachtgrün
+const ST=[
+ {f:88.4,ort:'Köln',id:'hawl',e:[{b:'wald',c:1},{b:'wald',c:1,z:2.2,y:.72,u:'Ich war rot. Dann kam das Fenster.'},{w:['H A','W L'],g:R,t:[WE,BL]},{k:1,g:BL,u:'Zehn Jahre Südseite. Jeden Tag ein bisschen heller.'},{s:['kragen','aermel'],c:0,u:'Was reißt, darf man sehen.'}]},
+ {f:91.7,ort:'Eifel',id:'skull',e:[{v:'eifel',c:2,u:'Eifel, Regen, eine Tankstelle.'},{w:['Zwei','und','zwanzig','Stunden'],g:SW,t:[WE,WE,R,WE]},{s:['bandana','skull'],c:0},{k:1,g:R,u:'Ein Bandana, ein Pullover. Jetzt sind wir eins.'},{v:'strasse',c:1,u:'Er schaut nicht zurück. Ich schon.'}]},
+ {f:95.2,ort:'Peschiera',id:'fuji',e:[{b:'pool',c:1},{b:'kranich',c:0,u:'Der See war kalt. Das Futter war aus Seide.'},{w:['Innen','ist','Außen'],g:BL,t:[WE,R,WE]},{k:1,g:GE,u:'Auf der alten Wunde liegt jetzt ein Berg.'},{s:['feder','glitzer'],c:3}]},
+ {f:98.9,ort:'Abends',id:'lino',e:[{b:'rom',c:1,u:'Halb neun. Die Hauswand glüht noch.'},{w:['Diesmal','mit','Absicht'],g:WE,t:[BL,SW,R]},{b:'lino',c:0,z:1.25,u:'Der Löwe ist in Linol geschnitten.'},{k:1,g:R},{v:'garage',c:3,u:'Drei Umzüge, ein Klavier, ein neuer Druck.'}]},
+ {f:102.3,ort:'Ibiza',id:'tora',e:[{b:'meer',c:1},{s:['m65naht','tiger'],c:0,u:'Nur wer mich öffnet, sieht ihn.'},{w:['Tora','Tora'],g:SW,t:[R,GE]},{k:1,g:BL,u:'Vier Länder, ein Sommer, ein Reißverschluss.'},{v:'schotter',c:1,u:'Der Wind kommt überall rein.'}]},
+ {f:106.8,ort:'Sommières',id:'shishi',e:[{b:'himmel',c:1,u:'Die Ruhe nach dem Sturm.'},{b:'schablone',c:0,z:1.1},{w:['Jemand','passt','auf dich','auf'],g:R,t:[WE,WE,GE,WE]},{b:'fahrer',c:1,u:'Eine Schotterstraße, ein Moped, ein Löwe.'},{k:1,g:SW,u:'Dreiundzwanzig Jahre Karton. Jetzt das hier.'},{b:'wiese',c:1,u:'Fahr weiter.'}]}];
+const SHOTS=[{w:['Hungry','like a','wolf'],g:SW,t:[WE,R,BL],i:0,titel:1,u:'Tippen schneidet. Das Radio fährt weiter.'}];ST.forEach((s,i)=>{s.start=SHOTS.length;SHOTS.push({ort:s.ort,i,...s.e[0]});s.e.slice(1).forEach(e=>SHOTS.push({i,...e}));s.ende=SHOTS.length-1;});
+// ---------- Projektor ----------
+const cv=$('#gl'),gl=cv.getContext('webgl2',{alpha:false,antialias:false,preserveDrawingBuffer:false});
+const VS=`#version 300 es
+in vec2 p;out vec2 v;void main(){v=p;gl_Position=vec4(p*2.-1.,0.,1.);}`;
+const F1=`#version 300 es
+precision highp float;in vec2 v;out vec4 o;uniform sampler2D a,b,alt;uniform vec2 vp;uniform vec3 ra,rb,grund;uniform float art,t,z,cy,farbe,schmier,neu,wind,rausch;
+vec2 deck(vec2 u,float r,float R,float z,float c){vec2 s=r>R?vec2(R/r,1.):vec2(1.,r/R);vec2 q=(u-.5)*s/z+.5;q.y=(u.y-.5)*s.y/z+clamp(c,.5*s.y/z,1.-.5*s.y/z);return q;}
+float h(vec2 p){return fract(sin(dot(p,vec2(12.98,78.23)))*43758.5);}
+vec3 kino(vec3 c,float f){float l=dot(c,vec3(.3,.59,.11));if(f<.5)return mix(vec3(l),c,1.08);if(f<1.5){vec3 s=mix(vec3(.02,.20,.24),vec3(1.12,.66,.26),smoothstep(.12,.82,l));c=mix(c,s*(.35+l*1.0),.38);return pow(c,vec3(1.12))*1.14;}if(f<2.5){vec3 s=mix(vec3(.02,.03,.07),vec3(1.1,.16,.10),smoothstep(.1,.75,l));return mix(c*vec3(1.35,.72,.75),s,.38);}vec3 s=mix(vec3(.0,.08,.07),vec3(.72,.98,.55),l);return mix(c,s,.5)*1.08;}
+void main(){float R=vp.x/vp.y;vec2 u=vec2(v.x,1.-v.y);vec3 c;
+ u.x+=rausch*(h(vec2(floor(u.y*90.),floor(t*24.)))-.5)*.22;
+ if(art<.5)c=kino(texture(a,deck(u,ra.x,R,z,cy)).rgb,farbe);
+ else if(art<1.5){bool hoch=R<1.;float k=hoch?u.y:u.x;vec2 q=hoch?vec2(u.x,fract(k*2.)):vec2(fract(k*2.),u.y);float r2=hoch?R*2.:R*.5;c=k<.5?texture(a,deck(q,ra.x,r2,z,.5)).rgb:texture(b,deck(q,rb.x,r2,1.+z-1.,.5)).rgb;c=kino(c,farbe);}
+ else{c=grund;if(art>2.5){float hh=.92,ww=hh*ra.x/R;if(ww>.94){ww=.94;hh=ww*R/ra.x;}vec2 q=(u-vec2(.5,.5))/vec2(ww,hh)/z+.5;if(q.x>0.&&q.y>0.&&q.x<1.&&q.y<1.){vec4 k=texture(a,q);c=mix(c,k.rgb,smoothstep(.4,.6,k.a));}}}
+ vec2 d=vec2(wind*.045,0.)+(v-.5)*-.012*schmier;vec3 g=vec3(texture(alt,v+d*1.0).r,texture(alt,v+d*.86).g,texture(alt,v+d*.7).b);
+ c=mix(c,max(g*.985,c*.35),schmier*(1.-neu*.42));
+ float n=h(v*vp+fract(t*7.)*91.);c=mix(c,vec3(step(.5,n))*.85,rausch*.55);
+ o=vec4(c,1.);}`;
+const F3=`#version 300 es
+precision highp float;in vec2 v;out vec4 o;uniform sampler2D a;uniform float t,film;uniform vec2 vp;float h(vec2 p){return fract(sin(dot(p,vec2(12.98,78.23)))*43758.5);}
+void main(){vec3 c=texture(a,v).rgb;vec3 w=vec3(0.);for(int i=0;i<8;i++){float k=float(i)*.785;vec3 s=texture(a,v+vec2(cos(k),sin(k)*vp.x/vp.y)*.016).rgb;w+=max(s-.62,0.);}c+=w*vec3(.16,.06,.03)*film;float n=h(floor(v*vp/1.4)+floor(t*24.)*17.);c+=(n-.5)*.06*mix(.45,1.,film);vec2 q=v-.5;c*=1.-dot(q,q)*.75*film;float kr=step(.9994,h(vec2(floor(v.x*vp.x*.7),floor(t*12.))))*film;c+=kr*.35;o=vec4(c,1.);}`;
+function prog(f){const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,f]]){const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(x));gl.attachShader(p,x);}gl.bindAttribLocation(p,0,'p');gl.linkProgram(p);const u={},n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);for(let i=0;i<n;i++){const a=gl.getActiveUniform(p,i).name;u[a]=gl.getUniformLocation(p,a);}return{p,u};}
+const P1=prog(F1),P3=prog(F3);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([0,0,1,0,0,1,1,1]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+function neuTex(){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([11,10,10,255]));for(const[k,v]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,v);return t;}
+const LEER=neuTex(),M={};
+function bildTex(n){if(M[n])return M[n];const m=M[n]={t:neuTex(),r:1};const i=new Image();i.onload=()=>{m.r=i.width/i.height;gl.bindTexture(gl.TEXTURE_2D,m.t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,i);m.da=1;};i.src='img/'+n+'.webp';return m;}
+function vidTex(n){const k='v:'+n;if(M[k])return M[k];const m=M[k]={t:neuTex(),r:16/9};const v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.src='vid/'+n+'.mp4';v.onloadeddata=()=>{m.r=v.videoWidth/v.videoHeight;m.da=1;};m.v=v;return m;}
+function lade(e){if(!e)return;if(e.b)bildTex(e.b);if(e.s)e.s.map(bildTex);if(e.v)vidTex(e.v);if(e.k)bildTex('g_'+ST[e.i].id);}
+let fb=[],W,H,D;function mass(){W=cv.clientWidth;H=cv.clientHeight;D=Math.min(devicePixelRatio||1,W<700?1.6:1.25);cv.width=W*D;cv.height=H*D;fb.forEach(f=>{gl.deleteTexture(f.t);gl.deleteFramebuffer(f.f);});fb=[0,1].map(()=>{const t=neuTex();gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,cv.width,cv.height,0,gl.RGBA,gl.UNSIGNED_BYTE,null);const f=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);return{t,f};});setzWort();malSkala();}
+// ---------- Schnitt ----------
+let n=0,seit=0,zeit=0,schmier=0,wind=0,rausch=0,takt=0,laeuft=false,ut;
+const wo=$('#wort');
+function setzWort(){const e=SHOTS[n];let z=e.w||(e.ort?[e.ort]:null);wo.textContent='';if(!z)return;const fl=[];z.forEach((w,i)=>{const s=document.createElement('span');[...w].forEach(c=>{const b=document.createElement('i');b.textContent=c===' '?'\u00a0':c;s.append(b);fl.push(b);});s.style.color=e.w?e.t[i]:(e.farbe||WE);wo.append(s);});
+ wo.style.fontSize='100px';const br=Math.max(...[...wo.children].map(s=>{s.style.width='max-content';return s.offsetWidth;}));const px=Math.min((W*(W<900?.9:.92))/br*100,H*.86/(z.length*.86),e.ort?H*.34:1e4);wo.style.fontSize=px+'px';wo.style.justifyContent=e.ort?'flex-start':'center';wo.style.paddingTop=e.ort?'74px':'0';
+ if(!ruhig){fl.forEach(b=>b.style.visibility='hidden');const ord=fl.map((_,i)=>i).sort(()=>Math.random()-.5);clearInterval(ut);ut=setInterval(()=>{for(let k=0;k<Math.ceil(fl.length/7);k++){const i=ord.pop();if(i!=null)fl[i].style.visibility='';}if(!ord.length)clearInterval(ut);},58);}}
+function schnitt(k,hart){k=(k+SHOTS.length)%SHOTS.length;const a=SHOTS[n],b=SHOTS[k];n=k;seit=0;takt=0;if(!hart)schmier=ruhig?0:(b.w||b.k?.25:.86);for(const m of Object.values(M))if(m.v&&m!==(b.v&&vidTex(b.v)))m.v.pause();lade(b);for(let j=1;j<4;j++)lade(SHOTS[(k+j)%SHOTS.length]);if(b.v)vidTex(b.v).v.play().catch(()=>{});if(a.i!==b.i||a.titel)malSkala();$('#unter').textContent=b.u||'';setzWort();stand();zeig=ST[b.i].f;}
+let zeig=88.4,nadel=86;
+function stand(){const s=ST[SHOTS[n].i],p=st(s.id);$('#jetzt').textContent=(laeuft?'Platzhalter-Klang. Später: ':'Später: ')+p.song;$('#skala').setAttribute('aria-valuetext',s.ort);$('#dreh').style.setProperty('--w',(ST.indexOf(s)*34-85)+'deg');}
+const film=$('#film');let px0=null;film.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;px0=[e.clientX,e.clientY];});
+film.addEventListener('pointermove',e=>{if(px0)wind=mix(wind,clamp((e.clientX-px0[0])/W*3,-1,1),.3),schmier=Math.max(schmier,Math.min(.9,Math.abs(wind)));});
+addEventListener('pointerup',e=>{if(!px0)return;const dx=e.clientX-px0[0],dy=e.clientY-px0[1];px0=null;if(Math.abs(dx)<12&&Math.abs(dy)<12)schnitt(e.clientX<W*.28?n-1:n+1,1);else if(Math.abs(dx)>40||Math.abs(dy)>40)schnitt(n+((Math.abs(dx)>Math.abs(dy)?dx:dy)<0?1:-1));});
+let rad=0;film.addEventListener('wheel',e=>{e.preventDefault();rad+=e.deltaY+e.deltaX;schmier=Math.max(schmier,.8);if(Math.abs(rad)>130){schnitt(n+(rad>0?1:-1));rad=0;}},{passive:false});
+addEventListener('keydown',e=>{if(document.activeElement===$('#skala')||$('#akte').classList.contains('auf')){if(e.key==='Escape')zu();return;}if(['ArrowRight','ArrowDown'].includes(e.key))schnitt(n+1,1);if(['ArrowLeft','ArrowUp'].includes(e.key))schnitt(n-1,1);if(e.key===' '&&e.target===document.body)ab();});
+// Film ab: geschnitten wird auf den Takt
+function ab(){laeuft=!laeuft;if(laeuft){zu(1);KLANG.beat=b=>{takt++;const e=SHOTS[n];const l=e.titel?4:e.u?10:e.w?5:e.ort?7:5;if(takt>=l)schnitt(n+1,1);};KLANG.spiel('road');}else{KLANG.stopp();KLANG.beat=null;}$('#ab path').setAttribute('d',laeuft?'M3 2h5v16H3zM12 2h5v16h-5z':'M4 2l14 8-14 8z');$('#ab').setAttribute('aria-label',laeuft?'Anhalten':'Film ab');stand();}
+$('#ab').onclick=ab;$('#dreh').onclick=()=>{zu(1);const i=(SHOTS[n].i+1)%ST.length;tune(i);};
+function tune(i){if(KLANG.ctx())KLANG.rauschen(.35,.14);rausch=1;schmier=.9;setTimeout(()=>schnitt(ST[i].start),170);}
+// ---------- Skala ----------
+const sk=$('#skala'),sc=sk.firstElementChild,sx=sc.getContext('2d');const fx=(f,w)=>(f-86)/(109-86)*(w-24)+12;
+function malSkala(){const w=sk.clientWidth,h=sk.clientHeight,d=devicePixelRatio||1;sc.width=w*d;sc.height=h*d;sx.scale(d,d);sx.fillStyle=sx.strokeStyle='#2a1a08';for(let f=86;f<=109;f+=.5){const x=fx(f,w),g=f%2===0;sx.lineWidth=g?1.6:1;sx.beginPath();sx.moveTo(x,5);sx.lineTo(x,5+(g?14:8));sx.stroke();}
+ ST.forEach((s,i)=>{const x=fx(s.f,w),a=SHOTS[n].i===i&&n>0;sx.font=(a?'800 ':'600 ')+(w<420?12.5:16)+'px Archivo';sx.textAlign=i===0?'left':i===ST.length-1?'right':'center';sx.fillStyle=a?R:'#2a1a08';const y=w<420?(i%2?55:40):48;sx.fillText(s.ort,i===0?10:i===ST.length-1?w-8:x,y);});sx.fillStyle='#2a1a08';}
+const nd=document.createElement('div');nd.style.cssText='position:absolute;top:0;height:27px;width:3px;background:#E3231B;left:0;pointer-events:none;box-shadow:1px 0 2px #0006';sk.append(nd);
+let zg=false;const zf=e=>{const r=sk.getBoundingClientRect();zeig=nadel=clamp(86+(e.clientX-r.left-12)/(r.width-24)*23,86,109);const ab=Math.min(...ST.map(s=>Math.abs(s.f-nadel)));rausch=clamp(ab/1.3-.25);schmier=.92;if(KLANG.ctx()&&rausch>.1)KLANG.rauschen(.12,.10*rausch);};
+sk.addEventListener('pointerdown',e=>{zg=true;zu(1);KLANG.start();sk.setPointerCapture(e.pointerId);zf(e);});sk.addEventListener('pointermove',e=>zg&&zf(e));const zl=()=>{if(!zg)return;zg=false;let b=0;ST.forEach((s,i)=>{if(Math.abs(s.f-nadel)<Math.abs(ST[b].f-nadel))b=i;});schnitt(ST[b].start);};sk.addEventListener('pointerup',zl);sk.addEventListener('pointercancel',zl);
+sk.addEventListener('keydown',e=>{const i=SHOTS[n].i;if(e.key==='ArrowRight')tune((i+1)%ST.length);if(e.key==='ArrowLeft')tune((i+ST.length-1)%ST.length);});
+// ---------- Akte ----------
+const FA={hawl:BL,skull:R,fuji:GE,lino:R,tora:BL,shishi:SW};
+function auf(){const s=ST[SHOTS[n].i],p=st(s.id);if(laeuft)ab();$('#akte').innerHTML=`<div class="blatt"><div class="bild" style="background:${FA[p.id]}"><img src="img/g_${p.id}.webp" alt="${p.name}, ${p.stoff}"></div><div class="text"><h2>${p.name}</h2><p style="font-size:18px;font-weight:600">${p.stoff}. ${p.mass}.</p><dl><dt>Herkunft</dt><dd>${p.herkunft}</dd><dt>Schaden</dt><dd>${p.schaden}</dd><dt>Eingriff</dt><dd>${p.eingriff}</dd><dt>Arbeit</dt><dd>${p.stunden} Stunden von Hand</dd><dt>Drehort</dt><dd>${s.ort}</dd></dl><div class="kaufzeile"><button class="kauf">Kaufen, ${p.preis} €</button><button class="zurueck">Zurück in den Film</button></div><p class="notiz">Es gibt genau eines. Prototyp: Geschichte, Maße und Preis sind Platzhalter. Die Videoszenen sind mit KI erzeugt und stehen hier für einen echten Dreh. <a href="index.html" style="color:inherit">Alle drei Konzepte</a></p></div></div>`;$('#akte').classList.add('auf');$('#akte').scrollTop=0;$('.zurueck').onclick=()=>zu();$('.kauf').onclick=e=>{e.target.textContent='Liegt auf der Rückbank';e.target.classList.add('ja');};$('.kauf').focus({preventScroll:true});}
+function zu(s){if(!$('#akte').classList.contains('auf'))return;$('#akte').classList.remove('auf');if(!s)$('#zurAkte').focus();}
+$('#zurAkte').onclick=auf;const ak=$('#akte');function platz(){const r=getComputedStyle(document.documentElement).getPropertyValue('--radio');ak.style.cssText='position:fixed;bottom:'+r;}platz();
+// ---------- Lauf ----------
+let vor=performance.now(),seq=0,akk=0;
+const hex=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255);
+function bild(t){const dt=Math.min(.05,(t-vor)/1000);vor=t;zeit+=dt;seit+=dt;const e=SHOTS[n];
+ schmier*=Math.exp(-dt*(zg||px0?0:1.55));if(schmier<.02)schmier=0;wind*=Math.exp(-dt*3);if(!zg)rausch*=Math.exp(-dt*6);nadel+=(zeig-nadel)*(1-Math.exp(-dt*9));nd.style.transform=`translateX(${fx(nadel,sk.clientWidth)-1.5}px)`;
+ // Stufendruck: Bei Bewegung wird jedes Bild mehrfach belichtet
+ akk+=dt;const neu=schmier<.05||akk>.115?1:0;if(neu)akk=0;
+ const A=e.b?bildTex(e.b):e.v?vidTex(e.v):e.s?bildTex(e.s[0]):e.k?bildTex('g_'+ST[e.i].id):{t:LEER,r:1},Bb=e.s?bildTex(e.s[1]):{t:LEER,r:1};
+ if(A.v&&A.da&&A.v.readyState>=2){gl.bindTexture(gl.TEXTURE_2D,A.t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,A.v);}
+ const a=fb[seq%2],b=fb[(seq+1)%2];seq++;gl.viewport(0,0,cv.width,cv.height);gl.bindFramebuffer(gl.FRAMEBUFFER,b.f);gl.useProgram(P1.p);const u=P1.u;[[A.t,u.a],[Bb.t,u.b],[a.t,u.alt]].forEach(([x,l],i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,x);gl.uniform1i(l,i);});gl.activeTexture(gl.TEXTURE0);
+ gl.uniform2f(u.vp,W,H);gl.uniform3f(u.ra,A.r,0,0);gl.uniform3f(u.rb,Bb.r,0,0);gl.uniform3f(u.grund,...hex(e.g||SW));gl.uniform1f(u.art,e.k&&A.da?3:e.w||e.k?2:e.s?1:0);gl.uniform1f(u.t,zeit%100);gl.uniform1f(u.z,e.k?1+(ruhig?0:Math.min(.06,seit*.012)):(e.z||1.02)+(ruhig?0:seit*.014));gl.uniform1f(u.cy,e.y||.5);gl.uniform1f(u.farbe,e.c||0);gl.uniform1f(u.schmier,schmier);gl.uniform1f(u.neu,neu);gl.uniform1f(u.wind,wind+schmier*.12);gl.uniform1f(u.rausch,rausch);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+ gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.useProgram(P3.p);gl.bindTexture(gl.TEXTURE_2D,b.t);gl.uniform1i(P3.u.a,0);gl.uniform1f(P3.u.t,zeit%100);gl.uniform1f(P3.u.film,e.w||e.k?0:1);gl.uniform2f(P3.u.vp,W,H);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+ if(!window.HALT)requestAnimationFrame(bild);}
+window.TEST={schnitt,n:()=>n,lauf(k,d=33){for(let i=0;i<k;i++)bild(vor+d);},smear(){schmier=.9;wind=.5;},auf};
+addEventListener('resize',()=>{mass();platz();});
+document.fonts.load('800 40px Archivo').finally(()=>{mass();schnitt(0,1);requestAnimationFrame(bild);});
+</script></body></html>
