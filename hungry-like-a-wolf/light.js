@@ -5,7 +5,7 @@ const V=`#version 300 es
 in vec2 p;out vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}`;
 const F=`#version 300 es
 precision highp float;in vec2 v;out vec4 o;uniform sampler2D tf,td,th;uniform vec2 vp,sz,ct;uniform vec3 L;uniform float cool,amb,key,sh,fade,t,glow;
-float A(vec2 u,float l){return u.x<0.||u.y<0.||u.x>1.||u.y>1.?0.:textureLod(tf,u,l).a;}
+float A(vec2 u,float l){vec2 q=clamp(u,0.,1.);float d=length((u-q)*sz)/min(sz.x,sz.y);return textureLod(tf,q,l).a*(1.-smoothstep(0.,.022*l*.55,d));}
 void main(){vec2 px=vec2(v.x,1.-v.y)*vp;vec2 u=(px-ct)/sz+.5;vec2 e=1./vec2(textureSize(td,0));
  // soft shadow on the ground behind
  vec2 so=vec2(-L.x*.035,.030+.02*(1.-L.y));float s=A(u-so*.6,4.)*.35+A(u-so,5.)*.4+A(u-so*1.7,6.)*.35;s*=sh;
@@ -15,8 +15,8 @@ void main(){vec2 px=vec2(v.x,1.-v.y)*vp;vec2 u=(px-ct)/sz+.5;vec2 e=1./vec2(text
  vec3 N=normalize(vec3(-dx*3.4+gx*.55,-dy*3.4+gy*.55,1.));vec2 w=(px-ct)/min(vp.x,vp.y);vec3 l=vec3(L.xy-w*vec2(1.,1.)*1.0,L.z);float dist=length(l);l/=dist;
  float D=max(dot(N,l),0.),fall=1./(1.+dist*dist*.55);vec3 c=f.rgb*f.rgb;vec3 H=normalize(l+vec3(0.,0.,1.));float sp=pow(max(dot(N,H),0.),26.)*.10;
  vec3 lit=c*(amb+key*D*fall)+sp*fall*key*.5;
- float g=dot(lit,vec3(.25,.6,.15));vec3 cold=vec3(mix(g,.62,.38))*vec3(.965,.985,1.02);cold=mix(cold,vec3(g)*1.1+.18,.35);
- float m=smoothstep(.02,.42,h);vec3 col=mix(mix(lit,cold,cool),lit,m);
+ float g=dot(lit,vec3(.25,.6,.15));float fr=fract(sin(dot(floor(u*vec2(900.,1100.)),vec2(12.99,78.23)))*43758.5);vec3 cold=vec3(mix(g,.60,.42))*vec3(.90,.975,1.075)+.05;cold+=smoothstep(.985,1.,fr)*.10+smoothstep(.25,-.5,N.y)*.10;
+ float m=smoothstep(.03,.60,h);lit=mix(vec3(dot(lit,vec3(.3,.59,.11))),lit,1.+.22*cool*m);vec3 col=mix(mix(lit,cold,cool),lit,m);
  float em=smoothstep(.62,1.15,h)*cool;col+=vec3(.105,.030,.008)*em;col*=fade;
  float hb=textureLod(th,clamp(u,0.,1.),0.).r;
  vec3 oc=sqrt(max(col,0.));float al=a;vec4 r=vec4(oc*al,al);float sa=clamp(s*(1.-al),0.,1.);vec3 sc=mix(vec3(.06,.07,.085),vec3(.55,.20,.08),glow*.6);r+=vec4(sc*sa,sa);o=r;}`;
