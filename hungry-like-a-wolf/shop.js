@@ -1,11 +1,11 @@
 // Header, menu, bag, about, words and the page of a piece. One quiet system for all concepts.
 (function(){
-const $=(s,w)=>(w||document).querySelector(s),R=window.ROOT||'',pic=n=>(window.PICS&&PICS[n])||R+'img/'+n+'.webp',by=id=>PIECES.find(p=>p.id===id);
+const $=(s,w)=>(w||document).querySelector(s),R=window.ROOT||'',pic=n=>(window.PICS&&PICS[n])||R+'img/'+n+'.webp',by=id=>PIECES.find(p=>p.id===id)||(window.EXTRA||[]).find(p=>p.id===id);
 const S=window.SHOP={by,pic};S.logo=(n,k)=>{const[w,h,d]=LOGOS[n];return`<svg class="lg lg-${n} ${k||''}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="${d}"/></svg>`;};
 let bag=[];try{bag=JSON.parse(localStorage.getItem('hlaw-bag')||'[]').filter(b=>by(b.id));}catch(e){}const own={};
 const save=()=>{try{localStorage.setItem('hlaw-bag',JSON.stringify(bag));}catch(e){}paint();};
 function paint(){document.querySelectorAll('[data-count]').forEach(e=>e.textContent=bag.length);document.querySelectorAll('[data-add]').forEach(b=>{const i=bag.some(x=>x.id===b.dataset.add);b.classList.toggle('in',i);b.textContent=i?'In your bag':'Add to bag';});S.changed&&S.changed();}
-S.inBag=id=>bag.some(b=>b.id===id);S.bag=()=>bag.map(b=>b.id);S.add=(id,still)=>{if(!S.inBag(id)){bag.push({id,line:own[id]||''});save();}if(!still)S.open('bag');};
+S.inBag=id=>bag.some(b=>b.id===id);S.bag=()=>bag.map(b=>b.id);S.drop=id=>{bag=bag.filter(x=>x.id!==id);save();};S.add=(id,still)=>{if(!S.inBag(id)){bag.push({id,line:own[id]||''});save();}if(!still)S.open('bag');};
 const C=[['1-boro.html','Boro'],['2-film.html','Film'],['3-warmth.html','Warmth'],['4-closer.html','Closer'],['5-diorama/','Diorama'],['6-wolfson.html','Wolfson'],['7-yurt/','Yurt']];
 const V={
 menu:()=>`<div class="body"><ul class="big"><li><button data-close>Pieces</button></li><li><button data-open="about">About</button></li><li><button data-open="words">Words</button></li><li><button data-open="bag">Bag</button></li></ul><ul class="all">${PIECES.map(p=>`<li><button data-piece="${p.id}"><img src="${pic('g_'+p.id)}" alt="" loading="lazy"><span>${p.name}<i>${euro(p.price)}</i></span></button></li>`).join('')}</ul><div class="foot"><div>${C.map(c=>`<a href="${R}${c[0]}">${c[1]}</a>`).join('')}</div><div>${S.logo('hawl')}<img src="${pic('wolfson')}" alt="Wolfson"></div></div></div>`,
@@ -19,7 +19,7 @@ function show(e){e.inert=false;e.style.zIndex=now?50:40;e.getBoundingClientRect(
 function hide(n){const e=el[n];e.classList.remove('on');e.inert=true;}
 S.close=()=>{if(now){hide(now);now=null;if(!top)document.documentElement.classList.remove('locked');back&&back.focus&&back.focus({preventScroll:true});S.off&&S.off();return;}if(top)S.leave();};
 S.busy=()=>!!(now||top);
-S.piece=id=>{const p=by(id);if(!p)return;if(now){hide(now);now=null;}top=id;const e=sheet('piece'),i=PIECES.indexOf(p),n=PIECES[(i+1)%PIECES.length];const A=i%2?'hands':'brush',B=['lake','mist','canopy','lake','mist','shade','stream','canopy','lake'][i],D=['pattern','clay','gold','pattern','thread','brush','ginkgo','pattern','thread'][i];
+S.piece=id=>{const p=by(id);if(!p)return;if(now){hide(now);now=null;}top=id;const e=sheet('piece'),i=PIECES.indexOf(p.of?by(p.of):p),n=PIECES[(i+1)%PIECES.length];const A=i%2?'hands':'brush',B=['lake','mist','canopy','lake','mist','shade','stream','canopy','lake'][i],D=['pattern','clay','gold','pattern','thread','brush','ginkgo','pattern','thread'][i];
 e.innerHTML=`<div class="top">${S.logo('skull')}<button data-close>Close</button></div><header class="p-film"><div><h1>${p.name}</h1><p>${p.line}</p></div></header><div class="p-in">
 <div class="p-view"><img src="${pic('g_'+p.id)}" alt="${p.name}, ${p.cloth}"></div><p class="hint">Tap to look closer</p>
 <p class="p-lead">${p.story}</p><div class="p-two"><div><h3>As we found it</h3><p>${p.was}</p></div><div><h3>What we did</h3><p>${p.did}</p></div><dl class="facts">${[['Material',p.fibre.map(f=>f[1]+'% '+f[0].toLowerCase()).join(', ')],['Cloth',p.knit],['Weight',p.weight+' g/m²'],['Colour',p.colour],['Work',p.hours+' hours by hand'],['Edition','One']].map(f=>`<div><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join('')}</dl></div>
